@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the outer term containing the formal variable contributes zero, so the equation gives the constant coefficient one.",
+      "clause": "normalized-integer-series",
+      "conclusion": "The Lean predicate demands constant coefficient one and gives the manuscript definition through coefficient identities for finite truncations.",
+      "definitions": "The power series has integer coefficients. The coefficient functions give its constant term and its ordinary coefficient at each natural degree.",
+      "dependencies": "Integer formal power series admit the needed inverses because a constant coefficient of one is a unit. The fixed source lists a constant term of one.",
+      "hypotheses": "The manuscript fixes the constant coefficient at one and gives the odd-square continued fraction. Equality in degree zero also forces that normalization.",
+      "nonvacuity": "The pinned generating_equation declaration provides a normalized integer series satisfying this part of the target.",
+      "quantifiers": "The defining predicate ranges over integer power series. Its coefficients use natural degrees starting at zero, as in the source offset.",
+      "scope_and_credit": "The generating function comes from the Name section of Hanna’s OEIS entry. Its listed coefficients begin at the index in the Offset section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero gives the full series as denominator. At position one and positive depth, the first tail numerator uses the square of three.",
+      "clause": "finite-tail-recurrence",
+      "conclusion": "The recurrence gives the prescribed odd-square numerators and the unit inverses of the deeper denominators. The coefficient equation handles the outer numerator.",
+      "definitions": "Natural recursion on depth gives the full series as its terminal denominator. A step uses the preceding depth at the next position, with the square of the corresponding odd integer as weight.",
+      "dependencies": "The frozen recursion uses the constant series embedding, multiplication by the formal variable, and the unit inverse. The fixed finiteTail declaration has the same recursion with the arguments reordered.",
+      "hypotheses": "The full series has constant coefficient one. The factor of the formal variable in each subtraction preserves the constant coefficient in every tail.",
+      "nonvacuity": "The recursion defines all finite tails, and their constant coefficient of one ensures that the formal divisions are defined.",
+      "quantifiers": "Each finite tail has a natural depth and starting position. The main equation uses position one and the recurrence visits successively larger positions.",
+      "scope_and_credit": "This is the finite interpretation of the continued fraction in Hanna’s Name section. Trureturing supplies the fixed finite-tail and stabilization results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero compares degrees zero and one. The degree equal to the depth plus one is included, and each degree is reached at sufficiently large depth.",
+      "clause": "coefficientwise-equation",
+      "conclusion": "The explicit inclusive bound gives the degrees through which the corresponding truncation agrees with the infinite coefficientwise equation.",
+      "definitions": "The coefficient equality compares constant series one with the full series minus the formal variable times the inverse of the tail starting at position one.",
+      "dependencies": "The fixed stabilization theorem gives agreement through the old tail depth, and multiplication by the formal variable raises the agreement bound by one.",
+      "hypotheses": "Every tail preserves constant coefficient one, so its formal inverse exists in the integer power series ring.",
+      "nonvacuity": "The pinned generating_equation establishes all these equalities for the same normalized series.",
+      "quantifiers": "For every natural depth and every natural coefficient index, the equation is imposed when the index is at most the depth plus one.",
+      "scope_and_credit": "The finite-depth clause makes the continued-fraction equation in Hanna’s entry precise using the stabilization interpretation in the fixed Trureturing module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is fixed at one. The coefficient equations determine successive degrees from already fixed lower-degree coefficients.",
+      "clause": "unique-defining-series",
+      "conclusion": "The conjunction expresses the definite generating series in the manuscript and requires the residue classification for its coefficients.",
+      "definitions": "The defining predicate couples normalization and all finite coefficient identities. Unique existence makes the ordinary generating series named by the manuscript unambiguous.",
+      "dependencies": "The fixed generating_equation and generating_unique declarations establish the two obligations once the finite-tail recursion is matched.",
+      "hypotheses": "The unique-existence conjunct uses the same defining predicate as the premise of the universal classification.",
+      "nonvacuity": "The fixed generating_equation gives existence. The fixed generating_unique identifies any normalized solution of the same finite equations with that witness.",
+      "quantifiers": "There exists exactly one integer power series satisfying the defining predicate. The classification applies to every series satisfying that predicate.",
+      "scope_and_credit": "The source presents a defined ordinary generating series. The Lean conjunct spells out that definitional commitment, and the fixed Trureturing declarations justify it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input one produces zero and input two produces two. The encoding at input zero is unused in the target classification.",
+      "clause": "stanley-indexing",
+      "conclusion": "The allowed ternary digits enumerate the same greedy sequence in increasing order. The units digit is zero or two and each higher digit is zero or one.",
+      "definitions": "Binary digits of the index minus one become ternary digits, with the units digit doubled and the higher digits kept at zero or one.",
+      "dependencies": "An arithmetic progression of allowed terms has identical units digits and then identical digits at each higher place. The greedy exclusions follow digit by digit by expressing an integer as twice one allowed higher part minus another.",
+      "hypotheses": "The manuscript uses the increasing greedy sequence starting with zero and two and forbids three distinct terms in arithmetic progression.",
+      "nonvacuity": "The binary digits of the index minus one range over the nonnegative integers, giving an infinite enumeration with the required seeds.",
+      "quantifiers": "The encoding is defined on natural inputs and uses terms numbered from one. The classification only takes witnesses with index at least two.",
+      "scope_and_credit": "Hanna explicitly identifies the index sequence as A186776 and names its zero and two seeds in the sequence notation. The positional encoding represents that sequence in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and Stanley term number one are excluded. Degree one remains in the domain, and degree two is the first positive Stanley member.",
+      "clause": "residue-two-biconditional",
+      "conclusion": "Both directions are present. Remainder two gives a Stanley membership witness with the required term number, and such membership gives remainder two.",
+      "definitions": "The left side takes the integer remainder of the ordinary coefficient on division by three. The right side tests equality between the degree and the indexed Stanley term.",
+      "dependencies": "The classification uses the normalized integer series and the one-based Stanley enumeration. Su’s signed comment derives the modulo-three coefficient condition from the same continued fraction.",
+      "hypotheses": "The series satisfies the normalized odd-square continued-fraction equation and the coefficient index is strictly positive.",
+      "nonvacuity": "The defining predicate has a unique witness. The source coefficients at the first two positive indices are one and eight, giving a nonmember and a member of the residue-two class respectively.",
+      "quantifiers": "For each normalized integer series and every positive natural degree, the right side asks for some natural Stanley term number at least two.",
+      "scope_and_credit": "This is the third Formula item credited to Paul D. Hanna. Lien-Hung Su is credited with the written proof in his signed comment. The fixed team theorem covers the separate first Formula item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7941e0783041022c5fe8476a531ebd334ae212c05c9ad44685809dff285d081c",
+  "repository": "lean4human/L4H-20261211-234338-AFCB-HannaContinuedFractionResidueTwoModuloThree",
+  "reviewer_operation": "site-review-QUEl6GnuFGmcvbXsiODdNviGpCubBcrjCB3DkllAZf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript retains the Name equation, the zero-based coefficients and the complete third Formula item of OEIS A338636. The Lean clauses account for normalization, finite tails, the inclusive coefficient bound, the uniquely defined series, the one-based Stanley term encoding and both implications with the original positivity and witness cutoffs. The signed Su comment supports the same historical conjecture and the fixed team resolution concerns the separate first Formula item.",
+  "source_digest": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921",
+  "target_id": "proposition"
+}
