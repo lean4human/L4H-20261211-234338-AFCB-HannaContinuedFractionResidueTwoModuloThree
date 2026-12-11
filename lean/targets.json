@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234338-AFCB-HannaContinuedFractionResidueTwoModuloThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series defined below. Write $s_k$ for the $k$th term of the Stanley sequence $S(0,2)$, with $s_1=0$ and $s_2=2$. Hanna originally conjectured that for every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod{3}\\quad\\Longleftrightarrow\\quad\n\\exists\\,k\\in\\mathbb{N}\\;\\bigl(k\\ge 2\\ \\land\\ n=s_k\\bigr).\n$$",
+          "title": "Hanna’s residue-two classification for OEIS A338636",
+          "value": "The result identifies exactly which positive indices of the ordinary generating series for the odd-square continued fraction have coefficients with remainder two modulo three. They are the positive terms of the Stanley sequence seeded by zero and two."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为下文定义的普通生成级数。记 $s_k$ 为 Stanley 数列 $S(0,2)$ 的第 $k$ 项，其中 $s_1=0$，$s_2=2$。Hanna 最初猜想，对每个正整数 $n$，都有\n$$\na(n)\\equiv 2\\pmod{3}\\quad\\Longleftrightarrow\\quad\n\\exists\\,k\\in\\mathbb{N}\\;\\bigl(k\\ge 2\\ \\land\\ n=s_k\\bigr).\n$$",
+          "title": "Hanna 对 OEIS A338636 系数模三余二的指标分类",
+          "value": "此结果完整刻画奇数平方连分数的普通生成级数中系数模三余二的正下标。这些下标恰好是以零和二起始的 Stanley 数列的正项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS entry A338636, third item in the Formula section. The Name and Offset sections specify the generating function and its indexing.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for the original conjecture. Lien-Hung Su gave the written solution in a signed comment on the same OEIS entry on November 12, 2026.",
+        "revision": "70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
+        "sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921"
+      },
+      "state": "preparing",
+      "target_digest": "2167999de31ba3f1de455e9a802770cba662d9779a04a6989139f8e073652696"
+    }
+  }
 }
