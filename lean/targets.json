@@ -24,6 +24,30 @@
           "value": "此结果完整刻画奇数平方连分数的普通生成级数中系数模三余二的正下标。这些下标恰好是以零和二起始的 Stanley 数列的正项。"
         }
       },
+      "review": {
+        "boundary_cases": "A tail of depth zero is the series itself. Coefficients start at degree zero, while the congruence starts at degree one and permits Stanley term numbers from two onward.",
+        "correspondence": {
+          "conclusion": "A positive coefficient index has remainder two modulo three exactly when it equals a Stanley term whose number is at least two.",
+          "correspondence": "The frozen Lean target encodes the coefficientwise equation by finite tails and represents the greedy Stanley sequence by ternary digits generated from the binary digits of the term number minus one.",
+          "definitions": "The Name and Offset sections give the ordinary generating series through the odd-square continued fraction. The linked Stanley sequence starts with zero and two.",
+          "hypotheses": "The series has integer coefficients and constant term one. The finite equations hold through one degree beyond the tail depth. Coefficient indices in the classification are strictly positive.",
+          "reviewer": "site-review-QUEl6GnuFGmcvbXsiODdNviGpCubBcrjCB3DkllAZf4",
+          "scope": "The target registers the independently stated third Formula item. The first item concerns divisibility by eight and the second concerns remainder one modulo three.",
+          "source_statement": "The third Formula item in OEIS A338636 asserts the positive-index equivalence between remainder two modulo three and a Stanley term with number at least two."
+        },
+        "dependencies": "The definitions use the odd-square weights and unit inversion in the integer power series ring. The classification uses the greedy Stanley sequence identified in the source.",
+        "domains": "The series and coefficients are over the integers. Degrees, depths and Stanley term numbers are natural numbers.",
+        "evidence": {
+          "audit_sha256": "23d1e2a0b862e280b413ee09f5d2837664363c74be52f58bd335888ed9cd15ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7941e0783041022c5fe8476a531ebd334ae212c05c9ad44685809dff285d081c"
+        },
+        "nonvacuity": "The fixed generating_equation and generating_unique declarations establish the existence and uniqueness of the normalized integer series for the same finite equations.",
+        "preparer": "site-publication-70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
+        "reviewer": "site-review-QUEl6GnuFGmcvbXsiODdNviGpCubBcrjCB3DkllAZf4",
+        "source_sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921",
+        "target_digest": "2167999de31ba3f1de455e9a802770cba662d9779a04a6989139f8e073652696"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
         "sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2167999de31ba3f1de455e9a802770cba662d9779a04a6989139f8e073652696"
     }
   }
