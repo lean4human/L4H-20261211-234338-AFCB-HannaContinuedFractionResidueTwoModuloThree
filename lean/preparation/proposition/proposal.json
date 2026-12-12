@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series $A(x)\\in\\mathbb{Z}[[x]]$ has constant term one and satisfies the coefficientwise continued-fraction equation\n$$\n1=A(x)-\\cfrac{x}{A(x)-\\cfrac{3^2 x}{A(x)-\\cfrac{5^2 x}{A(x)-\\cfrac{7^2 x}{A(x)-\\ddots}}}}.\n$$",
+      "id": "normalized-integer-series",
+      "lean_fragment": "    PowerSeries.constantCoeff A = 1 ∧\n      ∀ d n : ℕ, n ≤ d + 1 →\n        PowerSeries.coeff n (1 : PowerSeries ℤ) =\n          PowerSeries.coeff n (A - PowerSeries.X * PowerSeries.invOfUnit (tail d 1) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j\\ge 1$ and $d\\ge 0$, put\n$$\nT_{j,0}=A(x),\\qquad\nT_{j,d+1}=A(x)-\\frac{(2j+1)^2 x}{T_{j+1,d}}.\n$$",
+      "id": "finite-tail-recurrence",
+      "lean_fragment": "    let tail : ℕ → ℕ → PowerSeries ℤ := fun depth =>\n      Nat.rec (motive := fun _ => ℕ → PowerSeries ℤ)\n        (fun _ => A)\n        (fun _ previous j =>\n          A - PowerSeries.C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * PowerSeries.X *\n            PowerSeries.invOfUnit (previous (j + 1)) 1)\n        depth",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each depth $d$, the coefficients of $1$ and $A(x)-x/T_{1,d}$ agree through degree $d+1$. The constant term of every tail is one, so its inverse is defined in the ring of formal power series.",
+      "id": "coefficientwise-equation",
+      "lean_fragment": "    PowerSeries.constantCoeff A = 1 ∧\n      ∀ d n : ℕ, n ≤ d + 1 →\n        PowerSeries.coeff n (1 : PowerSeries ℤ) =\n          PowerSeries.coeff n (A - PowerSeries.X * PowerSeries.invOfUnit (tail d 1) 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series defined below.",
+      "id": "unique-defining-series",
+      "lean_fragment": "  (∃! A : PowerSeries ℤ, hasDefiningEquation A) ∧\n    ∀ A : PowerSeries ℤ, hasDefiningEquation A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Stanley sequence starts with zero and two. At each step it appends the least integer greater than the last term that creates no three distinct terms in arithmetic progression.",
+      "id": "stanley-indexing",
+      "lean_fragment": "  let stanleyTerm : ℕ → ℕ := fun k =>\n    2 * ((k - 1) % 2) +\n      (Finset.range (k - 1)).sum (fun i => ((k - 1) / 2 ^ (i + 1) % 2) * 3 ^ (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna originally conjectured that for every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod{3}\\quad\\Longleftrightarrow\\quad\n\\exists\\,k\\in\\mathbb{N}\\;\\bigl(k\\ge 2\\ \\land\\ n=s_k\\bigr).\n$$",
+      "id": "residue-two-biconditional",
+      "lean_fragment": "    ∀ A : PowerSeries ℤ, hasDefiningEquation A →\n      ∀ n : ℕ, 0 < n →\n        (PowerSeries.coeff n A % 3 = 2 ↔ ∃ k : ℕ, 2 ≤ k ∧ n = stanleyTerm k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies the unique normalized integer power series by compatible finite-tail equations, represents the one-based Stanley sequence by its digit enumeration, and states Hanna’s classification in both directions for every positive coefficient index.",
+      "credit": "Paul D. Hanna is credited with the conjecture in the third Formula item of his OEIS entry A338636. Lien-Hung Su gave the written proof in a signed comment on the same entry dated November 12, 2026.",
+      "motivation": "The odd-square continued fraction defines an integer sequence whose remainders can be studied through the positions where they occur. Hanna asked whether the positive positions of remainder two modulo three are precisely the positive terms of the Stanley sequence seeded by zero and two.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series defined below. Write $s_k$ for the $k$th term of the Stanley sequence $S(0,2)$, with $s_1=0$ and $s_2=2$. Hanna originally conjectured that for every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod{3}\\quad\\Longleftrightarrow\\quad\n\\exists\\,k\\in\\mathbb{N}\\;\\bigl(k\\ge 2\\ \\land\\ n=s_k\\bigr).\n$$",
+      "title": "Hanna’s residue-two classification for OEIS A338636"
+    },
+    "zh": {
+      "contribution": "冻结目标用相容的有限尾式方程规定唯一的归一化整数幂级数，用进位数字编码从一编号的 Stanley 数列，并对每个正系数下标保留原猜想的两个方向。",
+      "credit": "OEIS 条目 A338636 公式栏第三条的原猜想归于条目作者 Paul D. Hanna。Lien-Hung Su 于二〇二六年十一月十二日在同条目的署名评论中给出书面证明。",
+      "motivation": "奇数平方连分数给出一个整数数列。Hanna 提出以余数出现的位置刻画这个数列的问题，猜想模三余二的正下标恰好是以零和二起始的 Stanley 数列的所有正项。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为下文定义的普通生成级数。记 $s_k$ 为 Stanley 数列 $S(0,2)$ 的第 $k$ 项，其中 $s_1=0$，$s_2=2$。Hanna 最初猜想，对每个正整数 $n$，都有\n$$\na(n)\\equiv 2\\pmod{3}\\quad\\Longleftrightarrow\\quad\n\\exists\\,k\\in\\mathbb{N}\\;\\bigl(k\\ge 2\\ \\land\\ n=s_k\\bigr).\n$$",
+      "title": "Hanna 对 OEIS A338636 系数模三余二的指标分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234338-AFCB-HannaContinuedFractionResidueTwoModuloThree",
+  "review_scope": {
+    "boundary_cases": "A tail of depth zero is the series itself. Coefficients start at degree zero, while the congruence starts at degree one and permits Stanley term numbers from two onward.",
+    "correspondence": {
+      "conclusion": "A positive coefficient index has remainder two modulo three exactly when it equals a Stanley term whose number is at least two.",
+      "correspondence": "The frozen Lean target encodes the coefficientwise equation by finite tails and represents the greedy Stanley sequence by ternary digits generated from the binary digits of the term number minus one.",
+      "definitions": "The Name and Offset sections give the ordinary generating series through the odd-square continued fraction. The linked Stanley sequence starts with zero and two.",
+      "hypotheses": "The series has integer coefficients and constant term one. The finite equations hold through one degree beyond the tail depth. Coefficient indices in the classification are strictly positive.",
+      "reviewer": "site-review-QUEl6GnuFGmcvbXsiODdNviGpCubBcrjCB3DkllAZf4",
+      "scope": "The target registers the independently stated third Formula item. The first item concerns divisibility by eight and the second concerns remainder one modulo three.",
+      "source_statement": "The third Formula item in OEIS A338636 asserts the positive-index equivalence between remainder two modulo three and a Stanley term with number at least two."
+    },
+    "dependencies": "The definitions use the odd-square weights and unit inversion in the integer power series ring. The classification uses the greedy Stanley sequence identified in the source.",
+    "domains": "The series and coefficients are over the integers. Degrees, depths and Stanley term numbers are natural numbers.",
+    "nonvacuity": "The fixed generating_equation and generating_unique declarations establish the existence and uniqueness of the normalized integer series for the same finite equations.",
+    "preparer": "site-publication-70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
+    "reviewer": "site-review-QUEl6GnuFGmcvbXsiODdNviGpCubBcrjCB3DkllAZf4",
+    "source_sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921",
+    "target_digest": "2167999de31ba3f1de455e9a802770cba662d9779a04a6989139f8e073652696"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS entry A338636, third item in the Formula section. The Name and Offset sections specify the generating function and its indexing.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the original conjecture. Lien-Hung Su gave the written solution in a signed comment on the same OEIS entry on November 12, 2026.",
+    "revision": "70d3ba7ea5300c9bafdfb396bc56c14761c1ddb8",
+    "sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921"
+  },
+  "source_digest": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921",
+  "sources": {
+    "README.md": {
+      "sha256": "ab40f31728a36dee609cd3df1a7170c830c7622989a2c05c4c7bb1d9b4f09921"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasDefiningEquation : PowerSeries ℤ → Prop := fun A =>\n    let tail : ℕ → ℕ → PowerSeries ℤ := fun depth =>\n      Nat.rec (motive := fun _ => ℕ → PowerSeries ℤ)\n        (fun _ => A)\n        (fun _ previous j =>\n          A - PowerSeries.C (((2 * j + 1 : ℕ) : ℤ) ^ 2) * PowerSeries.X *\n            PowerSeries.invOfUnit (previous (j + 1)) 1)\n        depth\n    PowerSeries.constantCoeff A = 1 ∧\n      ∀ d n : ℕ, n ≤ d + 1 →\n        PowerSeries.coeff n (1 : PowerSeries ℤ) =\n          PowerSeries.coeff n (A - PowerSeries.X * PowerSeries.invOfUnit (tail d 1) 1)\n  let stanleyTerm : ℕ → ℕ := fun k =>\n    2 * ((k - 1) % 2) +\n      (Finset.range (k - 1)).sum (fun i => ((k - 1) / 2 ^ (i + 1) % 2) * 3 ^ (i + 1))\n  (∃! A : PowerSeries ℤ, hasDefiningEquation A) ∧\n    ∀ A : PowerSeries ℤ, hasDefiningEquation A →\n      ∀ n : ℕ, 0 < n →\n        (PowerSeries.coeff n A % 3 = 2 ↔ ∃ k : ℕ, 2 ≤ k ∧ n = stanleyTerm k)\n",
+    "state": "preparing",
+    "target_digest": "2167999de31ba3f1de455e9a802770cba662d9779a04a6989139f8e073652696"
+  },
+  "target_id": "proposition"
+}
